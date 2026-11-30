@@ -1,0 +1,2 @@
+# finanzas
+registra tus finanzas
