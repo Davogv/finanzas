@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Finanzas Personales — Mi Dinero (Bs)</title>
+  <style>
+    :root {
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-50: #f0fdfa;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --rose-600: #e11d48;
+      --rose-50: #fff1f2;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius: 18px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--slate-100);
+      color: var(--slate-900);
+      line-height: 1.45;
+      min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: var(--slate-50);
+      display: flex;
+      flex-direction: column;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.72rem; color: var(--slate-500); font-weight: 600; }
+
+    /* Desktop Top Tabs */
+    .desktop-nav {
+      display: none;
+      gap: 6px;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: 14px;
+    }
+
+    .desktop-nav button {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav button.active {
+      background: var(--white);
+      color: var(--teal-700);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+
+    .pill-btn {
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn.connected {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border-color: #a7f3d0;
+    }
+
+    main.content {
+      flex: 1;
+      padding: 16px 16px 92px;
+    }
+
+    /* Mobile Bottom Nav */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--slate-200);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px max(8px, env(safe-area-inset-bottom));
+    }
+
+    nav.bottom-nav button {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      cursor: pointer;
+      position: relative;
+    }
+
+    nav.bottom-nav button.active { color: var(--teal-700); }
+
+    .badge {
+      background: var(--amber-600);
+      color: var(--white);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 820px) {
+      .desktop-nav { display: flex; }
+      nav.bottom-nav { display: none; }
+      main.content { padding: 24px 24px 36px; }
+      .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: start; }
+      .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+
+    /* Cards & Components */
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0f766e 0%, #059669 100%);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
+    }
+
+    .hero-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #ccfbf1; font-weight: 700; }
+    .hero-amount { font-size: 2rem; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+
+    .hero-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hero-subbox {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+    .hero-subbox span { display: block; font-size: 0.7rem; color: #ccfbf1; }
+    .hero-subbox strong { display: block; font-size: 1rem; margin-top: 2px; }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .qa-btn {
+      border-radius: 16px;
+      padding: 13px 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: transform 0.12s ease;
+    }
+    .qa-btn:active { transform: scale(0.97); }
+    .qa-income { background: var(--emerald-50); border-color: #a7f3d0; color: #065f46; }
+    .qa-loan { background: var(--amber-50); border-color: #fde68a; color: #78350f; }
+    .qa-expense { background: var(--rose-50); border-color: #fecdd3; color: #9f1239; }
+    .qa-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .qa-income .qa-icon { background: var(--emerald-600); }
+    .qa-loan .qa-icon { background: var(--amber-600); }
+    .qa-expense .qa-icon { background: var(--rose-600); }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-gap { display: flex; align-items: center; gap: 8px; }
+    .grid-2-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3-equal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .muted { color: var(--slate-500); font-size: 0.78rem; }
+    .title-sm { font-size: 0.92rem; font-weight: 800; }
+
+    .progress-track {
+      height: 8px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--teal-600);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      border-radius: 14px;
+    }
+
+    .item-row.soft { background: var(--slate-50); border-color: var(--slate-100); }
+    .item-row.overdue { border-color: #fecdd3; }
+    .item-row.collected { border-color: #a7f3d0; background: #f0fdf4; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--teal-700); color: var(--white); }
+    .btn-emerald { background: var(--emerald-600); color: var(--white); }
+    .btn-amber { background: var(--amber-600); color: var(--white); }
+    .btn-rose { background: var(--rose-600); color: var(--white); }
+    .btn-soft { background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-200); }
+    .btn-icon {
+      border: none;
+      background: transparent;
+      color: var(--slate-500);
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .btn-icon:hover { background: var(--slate-100); color: var(--slate-900); }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      gap: 4px;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      cursor: pointer;
+    }
+    .segmented button.active {
+      background: var(--white);
+      color: var(--slate-900);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tag-ok { background: var(--emerald-50); color: var(--emerald-600); }
+    .tag-warn { background: var(--amber-50); color: var(--amber-600); }
+    .tag-late { background: var(--rose-50); color: var(--rose-600); }
+
+    .text-green { color: var(--emerald-600); font-weight: 800; }
+    .text-red { color: var(--rose-600); font-weight: 800; }
+    .text-amber { color: var(--amber-600); font-weight: 800; }
+
+    .empty-box {
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 26px 16px;
+      text-align: center;
+      background: var(--white);
+      color: var(--slate-500);
+      font-size: 0.82rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 600px) {
+      .modal-backdrop.open { align-items: center; padding: 16px; }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: 24px 24px 0 0;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    @media (min-width: 600px) {
+      .modal-panel { border-radius: 24px; }
+    }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      color: var(--slate-900);
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--teal-600);
+      background: var(--white);
+    }
+    .field input.big-num { font-size: 1.4rem; font-weight: 800; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: none;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.selected { background: var(--teal-700); color: var(--white); }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Mi Dinero</h1>
+        <p>Finanzas Personales · Bs</p>
+      </div>
+
+      <div class="desktop-nav" id="desktopNav">
+        <button data-tab="home" class="active">Inicio</button>
+        <button data-tab="transactions">Movimientos</button>
+        <button data-tab="loans">Préstamos</button>
+        <button data-tab="monthly">Mensual <span class="badge" id="desktopBadge" style="display:none">0</span></button>
+      </div>
+
+      <div class="top-actions">
+        <button class="pill-btn" id="btnSheetsModal">
+          <span id="cloudDot">●</span>
+          <span id="cloudStatusLabel">Google Sheets</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+
+    <nav class="bottom-nav" id="bottomNav">
+      <button data-tab="home" class="active"><span>🏠</span><span>Inicio</span></button>
+      <button data-tab="transactions"><span>↕️</span><span>Movimientos</span></button>
+      <button data-tab="loans"><span>🤝</span><span>Préstamos</span></button>
+      <button data-tab="monthly">
+        <span>📅 <span class="badge" id="mobileBadge" style="display:none">0</span></span>
+        <span>Mensual</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Dinámico -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-panel" id="modalPanel"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Si deseas dejar fija la URL de tu Google Apps Script (/exec), pégala aquí entre comillas:
+    const DEFAULT_APPS_SCRIPT_URL = '';
+
+    const STORAGE_KEY = 'mi_dinero_sheets_data_v1';
+    const SCRIPT_URL_KEY = 'mi_dinero_apps_script_url_v1';
+
+    const INCOME_TYPES = ['Sueldo', 'Negocio / Venta', 'Interés de préstamo', 'Saldo inicial', 'Otro'];
+    const EXPENSE_TYPES = ['Comida', 'Transporte', 'Servicios', 'Hogar', 'Salud', 'Ocio', 'Otro'];
+
+    let state = loadLocalData();
+    let activeTab = 'home';
+    let txFilterType = 'all';
+    let txSelectedYm = getCurrentYm();
+    let txAllMonths = false;
+    let loanFilterStatus = 'active';
+    let monthlyYm = getCurrentYm();
+    let isSyncing = false;
+    let syncError = '';
+
+    function getScriptUrl() {
+      return (localStorage.getItem(SCRIPT_URL_KEY) || DEFAULT_APPS_SCRIPT_URL || '').trim();
+    }
+
+    function setScriptUrl(url) {
+      const clean = (url || '').trim();
+      if (!clean) localStorage.removeItem(SCRIPT_URL_KEY);
+      else localStorage.setItem(SCRIPT_URL_KEY, clean);
+    }
+
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return emptyState();
+        const p = JSON.parse(raw);
+        return {
+          incomes: Array.isArray(p.incomes) ? p.incomes : [],
+          expenses: Array.isArray(p.expenses) ? p.expenses : [],
+          loans: Array.isArray(p.loans) ? p.loans : [],
+          loanRepayments: Array.isArray(p.loanRepayments) ? p.loanRepayments : [],
+          recurringIncomes: Array.isArray(p.recurringIncomes) ? p.recurringIncomes : [],
+        };
+      } catch {
+        return emptyState();
+      }
+    }
+
+    function emptyState() {
+      return { incomes: [], expenses: [], loans: [], loanRepayments: [], recurringIncomes: [] };
+    }
+
+    function saveLocalData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function round2(n) {
+      return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+    }
+
+    function formatBs(val) {
+      const safe = Number.isFinite(Number(val)) ? Number(val) : 0;
+      return 'Bs ' + safe.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function getCurrentYm() {
+      return getTodayISO().slice(0, 7);
+    }
+
+    function shiftYm(ym, delta) {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+
+    function formatYmLabel(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      const label = new Date(y, m - 1, 1).toLocaleDateString('es-BO', { month: 'long', year: 'numeric' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+      if (!y || !m || !d) return iso;
+      return new Date(y, m - 1, d).toLocaleDateString('es-BO', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function uuid() {
+      if (crypto && crypto.randomUUID) return crypto.randomUUID();
+      return 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    /* ==================== CÁLCULOS FINANCIEROS ==================== */
+
+    function getRemainingPrincipal(loan) {
+      return Math.max(0, round2(Number(loan.principalAmount) - Number(loan.repaidAmount || 0)));
+    }
+
+    function getMonthlyInterest(loan) {
+      if (loan.status === 'paid') return 0;
+      const rem = getRemainingPrincipal(loan);
+      if (rem <= 0 || Number(loan.monthlyRate) <= 0) return 0;
+      return round2(rem * (Number(loan.monthlyRate) / 100));
+    }
+
+    function getMonthlyBaseline() {
+      const fromLoans = round2(state.loans.filter((l) => l.status === 'active').reduce((s, l) => s + getMonthlyInterest(l), 0));
+      const fromRecurring = round2(state.recurringIncomes.filter((r) => r.active !== false).reduce((s, r) => s + Number(r.amount), 0));
+      return { fromLoans, fromRecurring, total: round2(fromLoans + fromRecurring) };
+    }
+
+    function getExpectedForMonth(targetYm) {
+      const todayIso = getTodayISO();
+      const todayYm = todayIso.slice(0, 7);
+      const todayDay = Number(todayIso.slice(8, 10));
+      const items = [];
+
+      state.loans.forEach((loan) => {
+        if (loan.status !== 'active') return;
+        const expectedAmount = getMonthlyInterest(loan);
+        if (expectedAmount <= 0) return;
+
+        const loanYm = String(loan.loanDate || '').slice(0, 7);
+        const collectedAmount = round2(
+          state.incomes
+            .filter((i) => i.loanId === loan.id && (i.periodYm || String(i.date).slice(0, 7)) === targetYm)
+            .reduce((s, i) => s + Number(i.amount), 0)
+        );
+        if ((loanYm > targetYm || loanYm === targetYm) && collectedAmount <= 0) return;
+
+        const isCollected = collectedAmount >= expectedAmount - 0.01;
+        const dueDay = Number(loan.collectionDay) || 1;
+        const isOverdue = !isCollected && (targetYm < todayYm || (targetYm === todayYm && todayDay > dueDay));
+        const isDueSoon = !isCollected && targetYm === todayYm && todayDay <= dueDay && dueDay - todayDay <= 3;
+
+        items.push({
+          key: 'loan:' + loan.id,
+          kind: 'loan_interest',
+          sourceId: loan.id,
+          title: 'Interés: ' + loan.borrowerName,
+          subtitle: loan.monthlyRate + '% de ' + formatBs(getRemainingPrincipal(loan)),
+          expectedAmount,
+          collectedAmount,
+          dueDay,
+          category: 'Interés de préstamo',
+          isCollected,
+          isOverdue,
+          isDueSoon,
+        });
+      });
+
+      state.recurringIncomes.forEach((rec) => {
+        if (rec.active === false) return;
+        const expectedAmount = round2(rec.amount);
+        const collectedAmount = round2(
+          state.incomes
+            .filter((i) => i.recurringId === rec.id && (i.periodYm || String(i.date).slice(0, 7)) === targetYm)
+            .reduce((s, i) => s + Number(i.amount), 0)
+        );
+        const isCollected = collectedAmount >= expectedAmount - 0.01;
+        const dueDay = Number(rec.expectedDay) || 1;
+        const isOverdue = !isCollected && (targetYm < todayYm || (targetYm === todayYm && todayDay > dueDay));
+        const isDueSoon = !isCollected && targetYm === todayYm && todayDay <= dueDay && dueDay - todayDay <= 3;
+
+        items.push({
+          key: 'rec:' + rec.id,
+          kind: 'recurring',
+          sourceId: rec.id,
+          title: rec.name,
+          subtitle: rec.category,
+          expectedAmount,
+          collectedAmount,
+          dueDay,
+          category: rec.category,
+          isCollected,
+          isOverdue,
+          isDueSoon,
+        });
+      });
+
+      return items.sort((a, b) => (a.isCollected !== b.isCollected ? (a.isCollected ? 1 : -1) : a.dueDay - b.dueDay));
+    }
+
+    function getNewLoansInMonth(targetYm) {
+      return state.loans.filter(
+        (l) =>
+          l.status === 'active' &&
+          getMonthlyInterest(l) > 0 &&
+          String(l.loanDate || '').slice(0, 7) === targetYm &&
+          !state.incomes.some((i) => i.loanId === l.id && (i.periodYm || String(i.date).slice(0, 7)) === targetYm)
+      );
+    }
+
+    function computeSummary(targetYm = getCurrentYm()) {
+      const totalIncomes = round2(state.incomes.reduce((s, i) => s + Number(i.amount), 0));
+      const totalExpenses = round2(state.expenses.reduce((s, e) => s + Number(e.amount), 0));
+      let activeLoanCapital = 0;
+      let cashAdj = 0;
+
+      state.loans.forEach((l) => {
+        const rem = getRemainingPrincipal(l);
+        if (l.status === 'active') activeLoanCapital += rem;
+        if (l.deductFromCash !== false) cashAdj += rem;
+        else cashAdj -= Number(l.repaidAmount || 0);
+      });
+
+      activeLoanCapital = round2(activeLoanCapital);
+      const availableCash = round2(totalIncomes - totalExpenses - cashAdj);
+      const totalPatrimony = round2(availableCash + activeLoanCapital);
+      const monthIncomes = round2(state.incomes.filter((i) => String(i.date).slice(0, 7) === targetYm).reduce((s, i) => s + Number(i.amount), 0));
+      const monthExpenses = round2(state.expenses.filter((e) => String(e.date).slice(0, 7) === targetYm).reduce((s, e) => s + Number(e.amount), 0));
+      const expItems = getExpectedForMonth(targetYm);
+      const monthExpectedTotal = round2(expItems.reduce((s, i) => s + i.expectedAmount, 0));
+      const monthExpectedCollected = round2(expItems.reduce((s, i) => s + Math.min(i.collectedAmount, i.expectedAmount), 0));
+
+      return {
+        availableCash,
+        activeLoanCapital,
+        totalPatrimony,
+        monthIncomes,
+        monthExpenses,
+        monthExpectedTotal,
+        monthExpectedCollected,
+        monthExpectedPending: round2(Math.max(0, monthExpectedTotal - monthExpectedCollected)),
+      };
+    }
+
+    /* ==================== SINCRONIZACIÓN CON GOOGLE SHEETS ==================== */
+
+    async function syncFromSheets(silent = false) {
+      const url = getScriptUrl();
+      if (!url) return;
+      isSyncing = true;
+      syncError = '';
+      updateTopStatus();
+      try {
+        const res = await fetch(url, { method: 'GET' });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Error leyendo Google Sheets');
+        state = {
+          incomes: json.data.incomes || [],
+          expenses: json.data.expenses || [],
+          loans: json.data.loans || [],
+          loanRepayments: json.data.loanRepayments || [],
+          recurringIncomes: json.data.recurringIncomes || [],
+        };
+        saveLocalData();
+        render();
+        if (!silent) showToast('Sincronizado con Google Sheets');
+      } catch (err) {
+        syncError = err.message || 'No se pudo conectar con Google Sheets';
+        if (!silent) showToast(syncError);
+      } finally {
+        isSyncing = false;
+        updateTopStatus();
+      }
+    }
+
+    async function postToSheets(payload) {
+      const url = getScriptUrl();
+      if (!url) return;
+      isSyncing = true;
+      syncError = '';
+      updateTopStatus();
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Error guardando en Google Sheets');
+        if (json.data) {
+          state = {
+            incomes: json.data.incomes || [],
+            expenses: json.data.expenses || [],
+            loans: json.data.loans || [],
+            loanRepayments: json.data.loanRepayments || [],
+            recurringIncomes: json.data.recurringIncomes || [],
+          };
+          saveLocalData();
+          render();
+        }
+      } catch (err) {
+        syncError = err.message || 'Error al sincronizar';
+        showToast('Guardado local; error nube: ' + syncError);
+      } finally {
+        isSyncing = false;
+        updateTopStatus();
+      }
+    }
+
+    function updateTopStatus() {
+      const btn = document.getElementById('btnSheetsModal');
+      const lbl = document.getElementById('cloudStatusLabel');
+      const dot = document.getElementById('cloudDot');
+      const hasUrl = Boolean(getScriptUrl());
+      if (hasUrl) {
+        btn.classList.add('connected');
+        dot.style.color = '#059669';
+        lbl.textContent = isSyncing ? 'Sincronizando...' : 'Sheets activo';
+      } else {
+        btn.classList.remove('connected');
+        dot.style.color = '#94a3b8';
+        lbl.textContent = 'Conectar Sheets';
+      }
+    }
+
+    /* ==================== ACCIONES CRUD ==================== */
+
+    async function upsertIncome(item, isEdit) {
+      if (isEdit) {
+        state.incomes = state.incomes.map((i) => (i.id === item.id ? item : i));
+      } else {
+        state.incomes.unshift(item);
+      }
+      saveLocalData();
+      render();
+      showToast(isEdit ? 'Ingreso actualizado' : 'Ingreso guardado');
+      await postToSheets({ action: isEdit ? 'updateIncome' : 'addIncome', item });
+    }
+
+    async function deleteIncome(id) {
+      if (!confirm('¿Eliminar este ingreso?')) return;
+      state.incomes = state.incomes.filter((i) => i.id !== id);
+      saveLocalData();
+      render();
+      showToast('Ingreso eliminado');
+      await postToSheets({ action: 'deleteIncome', id });
+    }
+
+    async function upsertExpense(item, isEdit) {
+      if (isEdit) {
+        state.expenses = state.expenses.map((e) => (e.id === item.id ? item : e));
+      } else {
+        state.expenses.unshift(item);
+      }
+      saveLocalData();
+      render();
+      showToast(isEdit ? 'Gasto actualizado' : 'Gasto guardado');
+      await postToSheets({ action: isEdit ? 'updateExpense' : 'addExpense', item });
+    }
+
+    async function deleteExpense(id) {
+      if (!confirm('¿Eliminar este gasto?')) return;
+      state.expenses = state.expenses.filter((e) => e.id !== id);
+      saveLocalData();
+      render();
+      showToast('Gasto eliminado');
+      await postToSheets({ action: 'deleteExpense', id });
+    }
+
+    async function upsertLoan(loan, isEdit) {
+      if (isEdit) {
+        state.loans = state.loans.map((l) => (l.id === loan.id ? loan : l));
+      } else {
+        state.loans.unshift(loan);
+      }
+      saveLocalData();
+      render();
+      showToast(isEdit ? 'Préstamo actualizado' : 'Préstamo guardado');
+      await postToSheets({ action: isEdit ? 'updateLoan' : 'addLoan', item: loan });
+    }
+
+    async function repayLoan(loanId, amount, date, note) {
+      const loan = state.loans.find((l) => l.id === loanId);
+      if (!loan) return;
+      const rem = getRemainingPrincipal(loan);
+      const applied = Math.min(rem, Math.max(0, round2(amount)));
+      const nextRepaid = round2(Number(loan.repaidAmount || 0) + applied);
+      const nextRem = Math.max(0, round2(Number(loan.principalAmount) - nextRepaid));
+      const updatedLoan = { ...loan, repaidAmount: nextRepaid, status: nextRem <= 0.01 ? 'paid' : 'active' };
+      const repayment = { id: uuid(), loanId, amount: applied, date, note, createdAt: new Date().toISOString() };
+
+      state.loans = state.loans.map((l) => (l.id === loanId ? updatedLoan : l));
+      state.loanRepayments.unshift(repayment);
+      saveLocalData();
+      render();
+      showToast('Devolución de capital registrada');
+      await postToSheets({ action: 'repayLoan', loan: updatedLoan, repayment });
+    }
+
+    async function deleteLoan(id) {
+      if (!confirm('¿Eliminar este préstamo?')) return;
+      state.loans = state.loans.filter((l) => l.id !== id);
+      state.loanRepayments = state.loanRepayments.filter((r) => r.loanId !== id);
+      saveLocalData();
+      render();
+      showToast('Préstamo eliminado');
+      await postToSheets({ action: 'deleteLoan', id });
+    }
+
+    async function upsertRecurring(item, isEdit) {
+      if (isEdit) {
+        state.recurringIncomes = state.recurringIncomes.map((r) => (r.id === item.id ? item : r));
+      } else {
+        state.recurringIncomes.push(item);
+      }
+      saveLocalData();
+      render();
+      showToast(isEdit ? 'Ingreso fijo actualizado' : 'Ingreso fijo guardado');
+      await postToSheets({ action: isEdit ? 'updateRecurring' : 'addRecurring', item });
+    }
+
+    async function deleteRecurring(id) {
+      if (!confirm('¿Eliminar este ingreso fijo mensual?')) return;
+      state.recurringIncomes = state.recurringIncomes.filter((r) => r.id !== id);
+      saveLocalData();
+      render();
+      showToast('Ingreso fijo eliminado');
+      await postToSheets({ action: 'deleteRecurring', id });
+    }
+
+    async function collectExpectedItem(item, targetYm) {
+      const rem = Math.max(0, round2(item.expectedAmount - item.collectedAmount));
+      if (rem <= 0) return;
+      const newIncome = {
+        id: uuid(),
+        amount: rem,
+        category: item.kind === 'loan_interest' ? 'Interés de préstamo' : item.category,
+        date: getTodayISO(),
+        note: (item.kind === 'loan_interest' ? item.title.replace('Interés: ', '') : item.title) + ' (' + formatYmLabel(targetYm) + ')',
+        loanId: item.kind === 'loan_interest' ? item.sourceId : '',
+        recurringId: item.kind === 'recurring' ? item.sourceId : '',
+        periodYm: targetYm,
+        createdAt: new Date().toISOString(),
+      };
+      await upsertIncome(newIncome, false);
+    }
+
+    async function collectLoanInterestNow(loan, targetYm) {
+      const amount = getMonthlyInterest(loan);
+      if (amount <= 0) return;
+      await upsertIncome(
+        {
+          id: uuid(),
+          amount,
+          category: 'Interés de préstamo',
+          date: getTodayISO(),
+          note: loan.borrowerName + ' (' + formatYmLabel(targetYm) + ')',
+          loanId: loan.id,
+          recurringId: '',
+          periodYm: targetYm,
+          createdAt: new Date().toISOString(),
+        },
+        false
+      );
+    }
+
+    /* ==================== RENDER PRINCIPAL ==================== */
+
+    function render() {
+      updateTopStatus();
+
+      const currentYm = getCurrentYm();
+      const expectedNow = getExpectedForMonth(currentYm);
+      const pendingCount = expectedNow.filter((i) => !i.isCollected).length;
+      ['desktopBadge', 'mobileBadge'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (pendingCount > 0) {
+          el.style.display = 'inline-block';
+          el.textContent = pendingCount;
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === activeTab);
+      });
+
+      const root = document.getElementById('mainContent');
+      if (activeTab === 'home') root.innerHTML = renderHomeTab(currentYm, expectedNow);
+      else if (activeTab === 'transactions') root.innerHTML = renderTransactionsTab();
+      else if (activeTab === 'loans') root.innerHTML = renderLoansTab(currentYm);
+      else root.innerHTML = renderMonthlyTab();
+    }
+
+    function renderHomeTab(currentYm, expectedNow) {
+      const s = computeSummary(currentYm);
+      const pending = expectedNow.filter((i) => !i.isCollected);
+      const pct = s.monthExpectedTotal > 0 ? Math.min(100, Math.round((s.monthExpectedCollected / s.monthExpectedTotal) * 100)) : 0;
+
+      const recent = [
+        ...state.incomes.map((i) => ({ id: i.id, kind: 'income', title: i.category, note: i.note, date: i.date, amount: i.amount })),
+        ...state.expenses.map((e) => ({ id: e.id, kind: 'expense', title: e.category, note: e.note, date: e.date, amount: e.amount })),
+      ]
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+        .slice(0, 6);
+
+      return `
+        <div class="grid-2">
+          <div class="stack">
+            <section class="hero-card">
+              <div class="hero-label">Total de mi dinero (Patrimonio)</div>
+              <div class="hero-amount">${formatBs(s.totalPatrimony)}</div>
+              <div class="hero-subgrid">
+                <div class="hero-subbox">
+                  <span>Disponible en mano</span>
+                  <strong>${formatBs(s.availableCash)}</strong>
+                </div>
+                <div class="hero-subbox">
+                  <span>En préstamos activos</span>
+                  <strong>${formatBs(s.activeLoanCapital)}</strong>
+                </div>
+              </div>
+            </section>
+
+            <section class="quick-actions">
+              <button class="qa-btn qa-income" onclick="openIncomeModal()">
+                <span class="qa-icon">+</span>
+                <span>Ingreso</span>
+              </button>
+              <button class="qa-btn qa-loan" onclick="openLoanModal()">
+                <span class="qa-icon">🤝</span>
+                <span>Préstamo</span>
+              </button>
+              <button class="qa-btn qa-expense" onclick="openExpenseModal()">
+                <span class="qa-icon">−</span>
+                <span>Gasto</span>
+              </button>
+            </section>
+
+            <section class="grid-2-equal">
+              <div class="card">
+                <div class="muted">Ingresos (${formatYmLabel(currentYm).split(' ')[0]})</div>
+                <div class="text-green" style="font-size:1.1rem;margin-top:4px">${formatBs(s.monthIncomes)}</div>
+              </div>
+              <div class="card">
+                <div class="muted">Gastos (${formatYmLabel(currentYm).split(' ')[0]})</div>
+                <div class="text-red" style="font-size:1.1rem;margin-top:4px">${formatBs(s.monthExpenses)}</div>
+              </div>
+            </section>
+          </div>
+
+          <div class="stack">
+            <section class="card">
+              <div class="row-between">
+                <div>
+                  <div class="title-sm">Por cobrar en ${formatYmLabel(currentYm)}</div>
+                  <div class="muted">Cobrado ${formatBs(s.monthExpectedCollected)} de ${formatBs(s.monthExpectedTotal)}</div>
+                </div>
+                <button class="btn-icon" style="color:var(--teal-700);font-weight:700" onclick="switchTab('monthly')">Ver todo</button>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <div class="stack" style="margin-top:12px;gap:8px">
+                ${
+                  expectedNow.length === 0
+                    ? `<div class="muted">Sin cobros programados este mes. Agrega un préstamo con % mensual o un ingreso fijo en «Mensual».</div>`
+                    : pending.length === 0
+                      ? `<div class="tag tag-ok" style="padding:8px 12px">✓ ¡Todo cobrado este mes!</div>`
+                      : pending
+                          .slice(0, 4)
+                          .map(
+                            (it) => `
+                      <div class="item-row soft">
+                        <div style="min-width:0">
+                          <div style="font-weight:700;font-size:0.88rem">${esc(it.title)}</div>
+                          <div class="muted">Día ${it.dueDay} · ${it.isOverdue ? '<span class="text-red">Vencido</span>' : it.isDueSoon ? '<span class="text-amber">Pronto</span>' : 'Pendiente'}</div>
+                        </div>
+                        <div class="row-gap">
+                          <strong style="font-size:0.86rem">${formatBs(it.expectedAmount)}</strong>
+                          <button class="btn btn-primary" style="padding:6px 10px;font-size:0.74rem" onclick='collectExpectedByKey(${JSON.stringify(it.key)}, ${JSON.stringify(currentYm)})'>Cobrar</button>
+                        </div>
+                      </div>`
+                          )
+                          .join('')
+                }
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="row-between" style="margin-bottom:8px">
+                <div class="title-sm">Últimos movimientos</div>
+                <button class="btn-icon" style="color:var(--teal-700);font-weight:700" onclick="switchTab('transactions')">Historial</button>
+              </div>
+              ${
+                recent.length === 0
+                  ? `<div class="muted">Todavía no hay ingresos ni gastos registrados.</div>`
+                  : `<div class="stack" style="gap:8px">${recent
+                      .map(
+                        (m) => `
+                    <div class="row-between" style="padding:6px 0;border-bottom:1px solid var(--slate-100)">
+                      <div>
+                        <div style="font-weight:700;font-size:0.86rem">${esc(m.title)}</div>
+                        <div class="muted">${formatShortDate(m.date)}${m.note ? ' · ' + esc(m.note) : ''}</div>
+                      </div>
+                      <span class="${m.kind === 'income' ? 'text-green' : 'text-red'}">${m.kind === 'income' ? '+' : '-'}${formatBs(m.amount)}</span>
+                    </div>`
+                      )
+                      .join('')}</div>`
+              }
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTransactionsTab() {
+      const combined = [
+        ...state.incomes.map((i) => ({ ...i, kind: 'income' })),
+        ...state.expenses.map((e) => ({ ...e, kind: 'expense' })),
+      ]
+        .filter((m) => (txFilterType === 'all' || m.kind === txFilterType) && (txAllMonths || String(m.date).slice(0, 7) === txSelectedYm))
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.createdAt).localeCompare(String(a.createdAt)));
+
+      const sumIn = combined.filter((m) => m.kind === 'income').reduce((s, m) => s + Number(m.amount), 0);
+      const sumOut = combined.filter((m) => m.kind === 'expense').reduce((s, m) => s + Number(m.amount), 0);
+
+      return `
+        <div class="stack">
+          <div class="grid-2-equal">
+            <button class="btn btn-emerald" style="padding:12px" onclick="openIncomeModal()">+ Nuevo Ingreso</button>
+            <button class="btn btn-rose" style="padding:12px" onclick="openExpenseModal()">+ Nuevo Gasto</button>
+          </div>
+
+          <div class="card stack" style="gap:10px">
+            <div class="row-between">
+              <button class="btn-icon" ${txAllMonths ? 'disabled' : ''} onclick="changeTxYm(-1)">◀</button>
+              <button class="btn-icon" style="font-weight:800;font-size:0.9rem;color:var(--slate-900)" onclick="toggleTxAllMonths()">
+                ${txAllMonths ? 'Todos los meses (toca para filtrar)' : formatYmLabel(txSelectedYm)}
+              </button>
+              <button class="btn-icon" ${txAllMonths ? 'disabled' : ''} onclick="changeTxYm(1)">▶</button>
+            </div>
+            <div class="segmented">
+              <button class="${txFilterType === 'all' ? 'active' : ''}" onclick="setTxFilter('all')">Todos</button>
+              <button class="${txFilterType === 'income' ? 'active' : ''}" onclick="setTxFilter('income')">Ingresos</button>
+              <button class="${txFilterType === 'expense' ? 'active' : ''}" onclick="setTxFilter('expense')">Gastos</button>
+            </div>
+            <div class="row-between" style="border-top:1px solid var(--slate-100);padding-top:8px;font-size:0.8rem">
+              <span class="text-green">Ingresos: +${formatBs(sumIn)}</span>
+              <span class="text-red">Gastos: -${formatBs(sumOut)}</span>
+            </div>
+          </div>
+
+          ${
+            combined.length === 0
+              ? `<div class="empty-box">No hay movimientos en este filtro.</div>`
+              : `<div class="cards-grid">${combined
+                  .map(
+                    (m) => `
+                <div class="item-row">
+                  <div style="min-width:0">
+                    <div style="font-weight:800;font-size:0.9rem">${esc(m.category)}</div>
+                    <div class="muted">${formatShortDate(m.date)}${m.note ? ' · ' + esc(m.note) : ''}</div>
+                  </div>
+                  <div class="row-gap">
+                    <span class="${m.kind === 'income' ? 'text-green' : 'text-red'}">${m.kind === 'income' ? '+' : '-'}${formatBs(m.amount)}</span>
+                    <button class="btn-icon" title="Editar" onclick='${m.kind === 'income' ? `openIncomeModal(${JSON.stringify(m.id)})` : `openExpenseModal(${JSON.stringify(m.id)})`}'>✏️</button>
+                    <button class="btn-icon" title="Eliminar" onclick='${m.kind === 'income' ? `deleteIncome(${JSON.stringify(m.id)})` : `deleteExpense(${JSON.stringify(m.id)})`}'>🗑️</button>
+                  </div>
+                </div>`
+                  )
+                  .join('')}</div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderLoansTab(currentYm) {
+      const activeLoans = state.loans.filter((l) => l.status === 'active');
+      const paidLoans = state.loans.filter((l) => l.status === 'paid');
+      const visible = loanFilterStatus === 'active' ? activeLoans : paidLoans;
+      const totalCapital = activeLoans.reduce((s, l) => s + getRemainingPrincipal(l), 0);
+      const baseline = getMonthlyBaseline();
+
+      return `
+        <div class="stack">
+          <section class="hero-card" style="background:linear-gradient(135deg,#d97706 0%,#ea580c 100%)">
+            <div class="grid-2-equal">
+              <div>
+                <div class="hero-label">Capital prestado activo</div>
+                <div class="hero-amount" style="font-size:1.5rem">${formatBs(totalCapital)}</div>
+                <div style="font-size:0.75rem;color:#fef3c7">${activeLoans.length} activos</div>
+              </div>
+              <div class="hero-subbox">
+                <span>Te genera al mes</span>
+                <strong style="font-size:1.2rem">${formatBs(baseline.fromLoans)}</strong>
+              </div>
+            </div>
+          </section>
+
+          <button class="btn btn-amber" style="padding:12px" onclick="openLoanModal()">+ Registrar Nuevo Préstamo</button>
+
+          <div class="segmented">
+            <button class="${loanFilterStatus === 'active' ? 'active' : ''}" onclick="setLoanFilter('active')">Activos (${activeLoans.length})</button>
+            <button class="${loanFilterStatus === 'paid' ? 'active' : ''}" onclick="setLoanFilter('paid')">Pagados (${paidLoans.length})</button>
+          </div>
+
+          ${
+            visible.length === 0
+              ? `<div class="empty-box">No hay préstamos en esta vista.</div>`
+              : `<div class="cards-grid">${visible
+                  .map((loan) => {
+                    const rem = getRemainingPrincipal(loan);
+                    const monthlyInt = getMonthlyInterest(loan);
+                    const collected = state.incomes
+                      .filter((i) => i.loanId === loan.id && (i.periodYm || String(i.date).slice(0, 7)) === currentYm)
+                      .reduce((s, i) => s + Number(i.amount), 0);
+                    const paidThisMonth = monthlyInt > 0 && collected >= monthlyInt - 0.01;
+                    return `
+                  <div class="card stack" style="gap:10px">
+                    <div class="row-between">
+                      <div>
+                        <div style="font-size:1rem;font-weight:800">${esc(loan.borrowerName)}</div>
+                        <div class="muted">Prestado ${formatShortDate(loan.loanDate)} · Cobra día ${loan.collectionDay}</div>
+                      </div>
+                      <div class="row-gap">
+                        <button class="btn-icon" title="Editar" onclick='openLoanModal(${JSON.stringify(loan.id)})'>✏️</button>
+                        <button class="btn-icon" title="Eliminar" onclick='deleteLoan(${JSON.stringify(loan.id)})'>🗑️</button>
+                      </div>
+                    </div>
+
+                    <div class="grid-2-equal" style="background:var(--slate-50);padding:10px;border-radius:12px">
+                      <div>
+                        <div class="muted">Saldo pendiente</div>
+                        <div style="font-weight:800;font-size:1rem">${formatBs(rem)}</div>
+                        ${Number(loan.repaidAmount) > 0 ? `<div class="muted">Original: ${formatBs(loan.principalAmount)}</div>` : ''}
+                      </div>
+                      <div>
+                        <div class="muted">Interés (${loan.monthlyRate}%/mes)</div>
+                        <div class="text-amber" style="font-size:1rem">${formatBs(monthlyInt)}</div>
+                        ${
+                          loan.status === 'active' && monthlyInt > 0
+                            ? `<div style="font-size:0.72rem;font-weight:700;color:${paidThisMonth ? 'var(--emerald-600)' : 'var(--amber-600)'}">${paidThisMonth ? '✓ Cobrado este mes' : 'Pendiente este mes'}</div>`
+                            : ''
+                        }
+                      </div>
+                    </div>
+
+                    ${loan.note ? `<div class="muted">Nota: ${esc(loan.note)}</div>` : ''}
+
+                    ${
+                      loan.status === 'active'
+                        ? `<div class="grid-2-equal">
+                            ${
+                              monthlyInt > 0
+                                ? `<button class="btn ${paidThisMonth ? 'btn-soft' : 'btn-primary'}" ${paidThisMonth ? 'disabled' : ''} onclick='collectLoanInterestNowById(${JSON.stringify(loan.id)}, ${JSON.stringify(currentYm)})'>
+                                    ${paidThisMonth ? '✓ Cobrado' : 'Cobrar ' + formatBs(monthlyInt)}
+                                  </button>`
+                                : ''
+                            }
+                            <button class="btn btn-soft" onclick='openRepayModal(${JSON.stringify(loan.id)})'>Abonar capital</button>
+                          </div>`
+                        : ''
+                    }
+                  </div>`;
+                  })
+                  .join('')}</div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderMonthlyTab() {
+      const baseline = getMonthlyBaseline();
+      const items = getExpectedForMonth(monthlyYm);
+      const newLoans = getNewLoansInMonth(monthlyYm);
+      const expectedTotal = items.reduce((s, i) => s + i.expectedAmount, 0);
+      const collectedTotal = items.reduce((s, i) => s + Math.min(i.collectedAmount, i.expectedAmount), 0);
+      const pendingTotal = Math.max(0, round2(expectedTotal - collectedTotal));
+      const pct = expectedTotal > 0 ? Math.min(100, Math.round((collectedTotal / expectedTotal) * 100)) : 0;
+
+      return `
+        <div class="stack">
+          <section class="hero-card" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)">
+            <div class="hero-label">Ingreso fijo mensual estimado (cartera actual)</div>
+            <div class="hero-amount" style="font-size:1.65rem">${formatBs(baseline.total)} / mes</div>
+            <div class="muted" style="color:#cbd5e1;margin-top:6px">
+              Intereses préstamos: ${formatBs(baseline.fromLoans)} · Otros fijos: ${formatBs(baseline.fromRecurring)}
+            </div>
+          </section>
+
+          <section class="card stack" style="gap:12px">
+            <div class="row-between">
+              <button class="btn-icon" onclick="changeMonthlyYm(-1)">◀</button>
+              <strong style="font-size:1rem">${formatYmLabel(monthlyYm)}</strong>
+              <button class="btn-icon" onclick="changeMonthlyYm(1)">▶</button>
+            </div>
+            <div class="grid-3-equal" style="text-align:center">
+              <div style="background:var(--slate-50);padding:8px;border-radius:12px">
+                <div class="muted">Esperado</div>
+                <strong>${formatBs(expectedTotal)}</strong>
+              </div>
+              <div style="background:var(--emerald-50);padding:8px;border-radius:12px">
+                <div class="muted" style="color:var(--emerald-600)">Cobrado</div>
+                <strong class="text-green">${formatBs(collectedTotal)}</strong>
+              </div>
+              <div style="background:var(--amber-50);padding:8px;border-radius:12px">
+                <div class="muted" style="color:var(--amber-600)">Falta</div>
+                <strong class="text-amber">${formatBs(pendingTotal)}</strong>
+              </div>
+            </div>
+            <div class="progress-track" style="margin-top:0"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </section>
+
+          <div class="row-between">
+            <div class="title-sm">Recordatorio de cobros del mes</div>
+            <button class="btn btn-soft" onclick="openRecurringModal()">+ Ingreso fijo</button>
+          </div>
+
+          ${
+            items.length === 0
+              ? `<div class="empty-box">No hay cobros programados para ${formatYmLabel(monthlyYm)}.</div>`
+              : `<div class="cards-grid">${items
+                  .map(
+                    (it) => `
+                  <div class="item-row ${it.isCollected ? 'collected' : it.isOverdue ? 'overdue' : ''}">
+                    <div style="min-width:0">
+                      <div style="font-weight:800;font-size:0.9rem">${it.isCollected ? '✓ ' : ''}${esc(it.title)}</div>
+                      <div class="muted">Día ${it.dueDay} · ${esc(it.subtitle)}</div>
+                    </div>
+                    <div class="row-gap">
+                      <div style="text-align:right">
+                        <div style="font-weight:800;font-size:0.88rem">${formatBs(it.expectedAmount)}</div>
+                        <span class="tag ${it.isCollected ? 'tag-ok' : it.isOverdue ? 'tag-late' : it.isDueSoon ? 'tag-warn' : ''}">
+                          ${it.isCollected ? 'Cobrado' : it.isOverdue ? 'Vencido' : it.isDueSoon ? 'Pronto' : 'Pendiente'}
+                        </span>
+                      </div>
+                      ${!it.isCollected ? `<button class="btn btn-primary" onclick='collectExpectedByKey(${JSON.stringify(it.key)}, ${JSON.stringify(monthlyYm)})'>Cobrar</button>` : ''}
+                      ${it.kind === 'recurring' ? `<button class="btn-icon" onclick='deleteRecurring(${JSON.stringify(it.sourceId)})'>🗑️</button>` : ''}
+                    </div>
+                  </div>`
+                  )
+                  .join('')}</div>`
+          }
+
+          ${
+            newLoans.length > 0
+              ? `<section class="card stack" style="background:var(--amber-50);border-color:#fde68a">
+                  <div>
+                    <div class="title-sm" style="color:#78350f">Préstamos entregados en ${formatYmLabel(monthlyYm)}</div>
+                    <div class="muted" style="color:#92400e">Su primer cobro regular toca en ${formatYmLabel(shiftYm(monthlyYm, 1))}, pero puedes cobrarlo ahora si ya te pagaron.</div>
+                  </div>
+                  ${newLoans
+                    .map(
+                      (l) => `
+                    <div class="item-row">
+                      <div>
+                        <strong>${esc(l.borrowerName)}</strong>
+                        <div class="muted">${l.monthlyRate}% de ${formatBs(getRemainingPrincipal(l))} · Día ${l.collectionDay}</div>
+                      </div>
+                      <div class="row-gap">
+                        <strong class="text-amber">${formatBs(getMonthlyInterest(l))}</strong>
+                        <button class="btn btn-amber" onclick='collectLoanInterestNowById(${JSON.stringify(l.id)}, ${JSON.stringify(monthlyYm)})'>Cobrar ya</button>
+                      </div>
+                    </div>`
+                    )
+                    .join('')}
+                </section>`
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    /* ==================== MODALES ==================== */
+
+    function openModal(html) {
+      document.getElementById('modalPanel').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    function openIncomeModal(editId) {
+      const existing = editId ? state.incomes.find((i) => i.id === editId) : null;
+      const cat = existing ? existing.category : 'Sueldo';
+      const isPreset = INCOME_TYPES.includes(cat);
+      openModal(`
+        <div class="row-between" style="margin-bottom:14px">
+          <strong style="font-size:1.05rem">${existing ? 'Editar Ingreso' : 'Registrar Ingreso'}</strong>
+          <button class="btn-icon" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitIncomeForm(event, ${existing ? `'${existing.id}'` : 'null'})">
+          <div class="field">
+            <label>Cantidad (Bs)</label>
+            <input type="number" step="0.01" min="0.01" required autofocus inputmode="decimal" class="big-num" id="incAmount" value="${existing ? existing.amount : ''}" placeholder="0.00" />
+          </div>
+          <div class="field">
+            <label>Tipo de ingreso</label>
+            <div class="chips" id="incChips">
+              ${INCOME_TYPES.map((t) => `<button type="button" class="chip ${(isPreset ? cat === t : t === 'Otro') ? 'selected' : ''}" onclick="selectChip('incChips','incCat','incCustom','${t}')">${t}</button>`).join('')}
+            </div>
+            <input type="hidden" id="incCat" value="${esc(isPreset ? cat : 'Otro')}" />
+            <input type="text" id="incCustom" placeholder="Especifica el tipo" value="${esc(isPreset ? '' : cat)}" style="margin-top:8px;display:${isPreset ? 'none' : 'block'}" />
+          </div>
+          <div class="grid-2-equal">
+            <div class="field">
+              <label>Fecha</label>
+              <input type="date" required id="incDate" value="${existing ? String(existing.date).slice(0, 10) : getTodayISO()}" />
+            </div>
+            <div class="field">
+              <label>Nota (opcional)</label>
+              <input type="text" id="incNote" value="${existing ? esc(existing.note) : ''}" placeholder="Detalle..." />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-emerald" style="width:100%;padding:13px;font-size:0.95rem">Guardar Ingreso</button>
+        </form>
+      `);
+    }
+
+    async function submitIncomeForm(e, editId) {
+      e.preventDefault();
+      const amount = Number(document.getElementById('incAmount').value);
+      const baseCat = document.getElementById('incCat').value;
+      const customCat = document.getElementById('incCustom').value.trim();
+      const category = baseCat === 'Otro' && customCat ? customCat : baseCat;
+      const date = document.getElementById('incDate').value;
+      const note = document.getElementById('incNote').value.trim();
+      const existing = editId ? state.incomes.find((i) => i.id === editId) : null;
+      const item = {
+        id: existing ? existing.id : uuid(),
+        amount: round2(amount),
+        category,
+        date,
+        note,
+        loanId: existing ? existing.loanId || '' : '',
+        recurringId: existing ? existing.recurringId || '' : '',
+        periodYm: existing ? existing.periodYm || '' : '',
+        createdAt: existing ? existing.createdAt : new Date().toISOString(),
+      };
+      closeModal();
+      await upsertIncome(item, Boolean(existing));
+    }
+
+    function openExpenseModal(editId) {
+      const existing = editId ? state.expenses.find((x) => x.id === editId) : null;
+      const cat = existing ? existing.category : 'Comida';
+      const isPreset = EXPENSE_TYPES.includes(cat);
+      openModal(`
+        <div class="row-between" style="margin-bottom:14px">
+          <strong style="font-size:1.05rem">${existing ? 'Editar Gasto' : 'Registrar Gasto'}</strong>
+          <button class="btn-icon" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitExpenseForm(event, ${existing ? `'${existing.id}'` : 'null'})">
+          <div class="field">
+            <label>Cantidad (Bs)</label>
+            <input type="number" step="0.01" min="0.01" required autofocus inputmode="decimal" class="big-num" id="expAmount" value="${existing ? existing.amount : ''}" placeholder="0.00" />
+          </div>
+          <div class="field">
+            <label>Categoría</label>
+            <div class="chips" id="expChips">
+              ${EXPENSE_TYPES.map((t) => `<button type="button" class="chip ${(isPreset ? cat === t : t === 'Otro') ? 'selected' : ''}" onclick="selectChip('expChips','expCat','expCustom','${t}')">${t}</button>`).join('')}
+            </div>
+            <input type="hidden" id="expCat" value="${esc(isPreset ? cat : 'Otro')}" />
+            <input type="text" id="expCustom" placeholder="Especifica el gasto" value="${esc(isPreset ? '' : cat)}" style="margin-top:8px;display:${isPreset ? 'none' : 'block'}" />
+          </div>
+          <div class="grid-2-equal">
+            <div class="field">
+              <label>Fecha</label>
+              <input type="date" required id="expDate" value="${existing ? String(existing.date).slice(0, 10) : getTodayISO()}" />
+            </div>
+            <div class="field">
+              <label>Nota (opcional)</label>
+              <input type="text" id="expNote" value="${existing ? esc(existing.note) : ''}" placeholder="Detalle..." />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-rose" style="width:100%;padding:13px;font-size:0.95rem">Guardar Gasto</button>
+        </form>
+      `);
+    }
+
+    async function submitExpenseForm(e, editId) {
+      e.preventDefault();
+      const amount = Number(document.getElementById('expAmount').value);
+      const baseCat = document.getElementById('expCat').value;
+      const customCat = document.getElementById('expCustom').value.trim();
+      const category = baseCat === 'Otro' && customCat ? customCat : baseCat;
+      const date = document.getElementById('expDate').value;
+      const note = document.getElementById('expNote').value.trim();
+      const existing = editId ? state.expenses.find((x) => x.id === editId) : null;
+      const item = {
+        id: existing ? existing.id : uuid(),
+        amount: round2(amount),
+        category,
+        date,
+        note,
+        createdAt: existing ? existing.createdAt : new Date().toISOString(),
+      };
+      closeModal();
+      await upsertExpense(item, Boolean(existing));
+    }
+
+    function openLoanModal(editId) {
+      const existing = editId ? state.loans.find((l) => l.id === editId) : null;
+      const today = getTodayISO();
+      openModal(`
+        <div class="row-between" style="margin-bottom:14px">
+          <strong style="font-size:1.05rem">${existing ? 'Editar Préstamo' : 'Registrar Préstamo Realizado'}</strong>
+          <button class="btn-icon" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitLoanForm(event, ${existing ? `'${existing.id}'` : 'null'})">
+          <div class="field">
+            <label>Nombre de la persona</label>
+            <input type="text" required autofocus id="loanName" value="${existing ? esc(existing.borrowerName) : ''}" placeholder="Ej. Juan Pérez" />
+          </div>
+          <div class="grid-2-equal">
+            <div class="field">
+              <label>Cantidad (Bs)</label>
+              <input type="number" step="0.01" min="0.01" required inputmode="decimal" id="loanAmt" value="${existing ? existing.principalAmount : ''}" placeholder="1000" oninput="updateLoanPreview()" />
+            </div>
+            <div class="field">
+              <label>Interés mensual (%)</label>
+              <input type="number" step="0.1" min="0" required inputmode="decimal" id="loanRate" value="${existing ? existing.monthlyRate : '10'}" oninput="updateLoanPreview()" />
+            </div>
+          </div>
+          <div id="loanPreviewBox" style="background:var(--amber-50);border:1px solid #fde68a;border-radius:12px;padding:9px 12px;font-size:0.82rem;color:#78350f;margin-bottom:12px;display:none"></div>
+          <div class="grid-2-equal">
+            <div class="field">
+              <label>Fecha del préstamo</label>
+              <input type="date" required id="loanDate" value="${existing ? String(existing.loanDate).slice(0, 10) : today}" onchange="document.getElementById('loanDay').value = Number(this.value.slice(8,10)) || 1" />
+            </div>
+            <div class="field">
+              <label>Día de cobro mensual</label>
+              <input type="number" min="1" max="31" required id="loanDay" value="${existing ? existing.collectionDay : Number(today.slice(8, 10))}" />
+            </div>
+          </div>
+          <label style="display:flex;gap:10px;align-items:flex-start;background:var(--slate-50);border:1px solid var(--slate-200);padding:10px;border-radius:12px;margin-bottom:12px;font-size:0.82rem">
+            <input type="checkbox" id="loanDeduct" ${!existing || existing.deductFromCash !== false ? 'checked' : ''} style="margin-top:3px" />
+            <span><strong>Descontar de mi dinero en mano</strong><br/><span class="muted">Desmarca si es un préstamo antiguo previo a la app.</span></span>
+          </label>
+          <div class="field">
+            <label>Nota (opcional)</label>
+            <input type="text" id="loanNote" value="${existing ? esc(existing.note) : ''}" placeholder="Detalle o garantía" />
+          </div>
+          <button type="submit" class="btn btn-amber" style="width:100%;padding:13px;font-size:0.95rem">Guardar Préstamo</button>
+        </form>
+      `);
+      updateLoanPreview();
+    }
+
+    function updateLoanPreview() {
+      const amt = Number(document.getElementById('loanAmt')?.value || 0);
+      const rate = Number(document.getElementById('loanRate')?.value || 0);
+      const box = document.getElementById('loanPreviewBox');
+      if (!box) return;
+      if (amt > 0) {
+        box.style.display = 'block';
+        box.innerHTML = `Recibirás <strong>${formatBs((amt * rate) / 100)}</strong> cada mes.`;
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    async function submitLoanForm(e, editId) {
+      e.preventDefault();
+      const existing = editId ? state.loans.find((l) => l.id === editId) : null;
+      const principalAmount = round2(document.getElementById('loanAmt').value);
+      const repaidAmount = existing ? Number(existing.repaidAmount || 0) : 0;
+      const item = {
+        id: existing ? existing.id : uuid(),
+        borrowerName: document.getElementById('loanName').value.trim(),
+        principalAmount,
+        repaidAmount,
+        monthlyRate: round2(document.getElementById('loanRate').value),
+        loanDate: document.getElementById('loanDate').value,
+        collectionDay: Math.min(31, Math.max(1, Number(document.getElementById('loanDay').value) || 1)),
+        deductFromCash: document.getElementById('loanDeduct').checked,
+        status: principalAmount - repaidAmount <= 0.01 ? 'paid' : 'active',
+        note: document.getElementById('loanNote').value.trim(),
+        createdAt: existing ? existing.createdAt : new Date().toISOString(),
+      };
+      closeModal();
+      await upsertLoan(item, Boolean(existing));
+    }
+
+    function openRepayModal(loanId) {
+      const loan = state.loans.find((l) => l.id === loanId);
+      if (!loan) return;
+      const rem = getRemainingPrincipal(loan);
+      openModal(`
+        <div class="row-between" style="margin-bottom:14px">
+          <strong style="font-size:1.05rem">Abono de ${esc(loan.borrowerName)}</strong>
+          <button class="btn-icon" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitRepayForm(event, '${loan.id}')">
+          <div style="background:var(--slate-50);padding:12px;border-radius:12px;margin-bottom:12px;font-size:0.85rem">
+            <div class="row-between"><span>Capital original:</span><strong>${formatBs(loan.principalAmount)}</strong></div>
+            <div class="row-between" style="margin-top:4px"><span>Saldo pendiente:</span><strong style="color:var(--teal-700)">${formatBs(rem)}</strong></div>
+          </div>
+          <div class="field">
+            <div class="row-between" style="margin-bottom:4px">
+              <label style="margin:0">Monto que devuelve (Bs)</label>
+              <button type="button" class="btn-icon" style="color:var(--teal-700);font-weight:700" onclick="document.getElementById('repAmt').value='${rem}'">Pagar todo</button>
+            </div>
+            <input type="number" step="0.01" min="0.01" max="${rem}" required inputmode="decimal" class="big-num" id="repAmt" value="${rem}" />
+          </div>
+          <div class="grid-2-equal">
+            <div class="field"><label>Fecha</label><input type="date" required id="repDate" value="${getTodayISO()}" /></div>
+            <div class="field"><label>Nota</label><input type="text" id="repNote" placeholder="Ej. Abono parcial" /></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;font-size:0.95rem">Confirmar Devolución</button>
+        </form>
+      `);
+    }
+
+    async function submitRepayForm(e, loanId) {
+      e.preventDefault();
+      const amt = Number(document.getElementById('repAmt').value);
+      const date = document.getElementById('repDate').value;
+      const note = document.getElementById('repNote').value.trim();
+      closeModal();
+      await repayLoan(loanId, amt, date, note);
+    }
+
+    function openRecurringModal() {
+      openModal(`
+        <div class="row-between" style="margin-bottom:14px">
+          <strong style="font-size:1.05rem">Agregar Ingreso Mensual Fijo</strong>
+          <button class="btn-icon" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitRecurringForm(event)">
+          <div class="field"><label>Nombre</label><input type="text" required autofocus id="recName" placeholder="Ej. Sueldo, Alquiler..." /></div>
+          <div class="grid-2-equal">
+            <div class="field"><label>Cantidad (Bs)</label><input type="number" step="0.01" min="0.01" required inputmode="decimal" id="recAmt" placeholder="0.00" /></div>
+            <div class="field"><label>Día del mes</label><input type="number" min="1" max="31" required id="recDay" value="1" /></div>
+          </div>
+          <div class="field">
+            <label>Tipo</label>
+            <select id="recCat">
+              <option value="Sueldo">Sueldo</option>
+              <option value="Alquiler">Alquiler</option>
+              <option value="Negocio">Negocio</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;font-size:0.95rem">Guardar Ingreso Fijo</button>
+        </form>
+      `);
+    }
+
+    async function submitRecurringForm(e) {
+      e.preventDefault();
+      const item = {
+        id: uuid(),
+        name: document.getElementById('recName').value.trim(),
+        amount: round2(document.getElementById('recAmt').value),
+        expectedDay: Math.min(31, Math.max(1, Number(document.getElementById('recDay').value) || 1)),
+        category: document.getElementById('recCat').value,
+        active: true,
+        createdAt: new Date().toISOString(),
+      };
+      closeModal();
+      await upsertRecurring(item, false);
+    }
+
+    function openSheetsModal() {
+      const currentUrl = getScriptUrl();
+      openModal(`
+        <div class="row-between" style="margin-bottom:14px">
+          <strong style="font-size:1.05rem">Sincronización con Google Sheets</strong>
+          <button class="btn-icon" onclick="closeModal()">✕</button>
+        </div>
+        <div class="stack">
+          <div class="field" style="margin:0">
+            <label>URL de tu Aplicación Web de Google Apps Script (/exec)</label>
+            <input type="url" id="scriptUrlInput" value="${esc(currentUrl)}" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          ${syncError ? `<div style="background:var(--rose-50);color:var(--rose-600);padding:8px 12px;border-radius:10px;font-size:0.8rem">${esc(syncError)}</div>` : ''}
+          <div class="grid-2-equal">
+            <button class="btn btn-primary" onclick="saveAndSyncSheets()">Guardar y Leer</button>
+            <button class="btn btn-soft" onclick="uploadLocalToSheets()">Subir datos locales</button>
+          </div>
+          <div style="border-top:1px solid var(--slate-200);padding-top:12px">
+            <div class="title-sm" style="margin-bottom:6px">Respaldo JSON local</div>
+            <div class="grid-2-equal">
+              <button class="btn btn-soft" onclick="exportBackupJson()">Exportar JSON</button>
+              <label class="btn btn-soft" style="cursor:pointer">Importar JSON<input type="file" accept="application/json" style="display:none" onchange="importBackupJson(event)" /></label>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    async function saveAndSyncSheets() {
+      const val = document.getElementById('scriptUrlInput').value;
+      setScriptUrl(val);
+      closeModal();
+      await syncFromSheets(false);
+    }
+
+    async function uploadLocalToSheets() {
+      const val = document.getElementById('scriptUrlInput').value;
+      setScriptUrl(val);
+      if (!getScriptUrl()) return showToast('Pega primero la URL de tu Apps Script');
+      closeModal();
+      await postToSheets({ action: 'replaceAll', data: state });
+      showToast('Datos locales subidos a Google Sheets');
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'finanzas-personales-' + getTodayISO() + '.json';
+      a.click();
+    }
+
+    async function importBackupJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = {
+          incomes: parsed.incomes || [],
+          expenses: parsed.expenses || [],
+          loans: parsed.loans || [],
+          loanRepayments: parsed.loanRepayments || [],
+          recurringIncomes: parsed.recurringIncomes || [],
+        };
+        saveLocalData();
+        render();
+        closeModal();
+        showToast('Respaldo importado');
+      } catch {
+        showToast('Archivo JSON inválido');
+      }
+    }
+
+    /* ==================== HELPERS DE EVENTOS ==================== */
+
+    function selectChip(groupId, hiddenId, customId, value) {
+      document.getElementById(hiddenId).value = value;
+      document.querySelectorAll('#' + groupId + ' .chip').forEach((c) => c.classList.toggle('selected', c.textContent === value));
+      document.getElementById(customId).style.display = value === 'Otro' ? 'block' : 'none';
+    }
+
+    function switchTab(tab) { activeTab = tab; render(); }
+    function setTxFilter(t) { txFilterType = t; render(); }
+    function changeTxYm(d) { txSelectedYm = shiftYm(txSelectedYm, d); render(); }
+    function toggleTxAllMonths() { txAllMonths = !txAllMonths; render(); }
+    function setLoanFilter(f) { loanFilterStatus = f; render(); }
+    function changeMonthlyYm(d) { monthlyYm = shiftYm(monthlyYm, d); render(); }
+
+    function collectExpectedByKey(key, ym) {
+      const item = getExpectedForMonth(ym).find((i) => i.key === key);
+      if (item) void collectExpectedItem(item, ym);
+    }
+
+    function collectLoanInterestNowById(loanId, ym) {
+      const loan = state.loans.find((l) => l.id === loanId);
+      if (loan) void collectLoanInterestNow(loan, ym);
+    }
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('btnSheetsModal').addEventListener('click', openSheetsModal);
+
+    // Sincronización automática al abrir y al regresar a la app
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && getScriptUrl()) void syncFromSheets(true);
+    });
+    window.addEventListener('online', () => {
+      if (getScriptUrl()) void syncFromSheets(true);
+    });
+
+    render();
+    if (getScriptUrl()) void syncFromSheets(true);
+  </script>
+</body>
+</html>
